@@ -15,6 +15,8 @@ public enum BiometricService {
             return "Touch ID"
         case .opticID:
             return "Optic ID"
+        case .none:
+            return "Passcode"
         @unknown default:
             return "Biometrics"
         }
@@ -33,6 +35,8 @@ public enum BiometricService {
             return "touchid"
         case .opticID:
             return "opticid"
+        case .none:
+            return "lock.shield"
         @unknown default:
             return "lock.shield"
         }

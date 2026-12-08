@@ -2,12 +2,12 @@ import SwiftUI
 
 public struct AuthView: View {
     @Environment(\.appPalette) private var palette
-    public let onAuthenticated: () -> Void
+    public let onAuthenticated: @MainActor () -> Void
 
     @State private var errorMessage = ""
     @State private var canAuth = true
 
-    public init(onAuthenticated: @escaping () -> Void) {
+    public init(onAuthenticated: @escaping @MainActor () -> Void) {
         self.onAuthenticated = onAuthenticated
     }
 
@@ -100,10 +100,12 @@ public struct AuthView: View {
             return
         }
         BiometricService.authenticate { success, err in
-            if success {
-                onAuthenticated()
-            } else if let err {
-                errorMessage = err
+            Task { @MainActor in
+                if success {
+                    onAuthenticated()
+                } else if let err {
+                    errorMessage = err
+                }
             }
         }
     }

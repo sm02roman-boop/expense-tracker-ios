@@ -41,7 +41,9 @@ public struct AddAccountSheet: View {
         self.onConfirm = onConfirm
         self.onDelete = onDelete
 
-        let parsed = accountToEdit.map { AccountIconHelper.parseIconString($0.icon) } ?? ("wallet", "standard", "")
+        let parsed: (type: String, subtype: String, bankName: String) = accountToEdit.map {
+            AccountIconHelper.parseIconString($0.icon)
+        } ?? (type: "wallet", subtype: "standard", bankName: "")
         _name = State(initialValue: accountToEdit?.name ?? "")
         _balanceStr = State(initialValue: accountToEdit.map { String(format: "%.2f", $0.balance) } ?? "")
         _selectedType = State(initialValue: parsed.type)
