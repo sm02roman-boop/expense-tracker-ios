@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker for iOS — Offline Personal Finance</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <style>
+    :root {
+      --bg: #0C0C0E;
+      --surface: #18181B;
+      --surface-elevated: #242428;
+      --text: #FFFFFF;
+      --muted: #A1A1A4;
+      --accent: #EA3B35;
+      --green: #4CAF50;
+      --border: rgba(255, 255, 255, 0.10);
+    }
+
+    body.light {
+      --bg: #F3F3F1;
+      --surface: #E5E5E2;
+      --surface-elevated: #FFFFFF;
+      --text: #020203;
+      --muted: #767677;
+      --border: rgba(2, 2, 3, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(12, 12, 14, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    body.light header { background: rgba(243, 243, 241, 0.85); }
+
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; text-decoration: none; color: var(--text); }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+
+    .hero { padding: 64px 0 40px; text-align: center; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(234, 59, 53, 0.14); color: var(--accent);
+      border: 1px solid rgba(234, 59, 53, 0.35);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(36px, 5vw, 60px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 16px; }
+    h1 span { color: var(--accent); }
+    .subtitle { max-width: 680px; margin: 0 auto 28px; color: var(--muted); font-size: 18px; }
+
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 44px; }
+
+    .showcase-img {
+      width: 100%; border-radius: 26px; border: 1px solid var(--border);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+
+    section { padding: 56px 0; }
+    .section-title { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .section-desc { color: var(--muted); margin-bottom: 28px; font-size: 15px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 22px;
+    }
+    .card h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .icon-badge {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(234, 59, 53, 0.14); color: var(--accent);
+      display: grid; place-items: center; font-size: 19px; margin-bottom: 14px;
+    }
+
+    /* Interactive Math Playground */
+    .math-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 26px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center;
+    }
+    @media (max-width: 720px) { .math-box { grid-template-columns: 1fr; } }
+    .math-input {
+      width: 100%; padding: 14px 16px; border-radius: 14px;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      font-size: 18px; font-weight: 700; outline: none;
+    }
+    .math-input:focus { border-color: var(--accent); }
+    .math-result {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px 22px; text-align: right;
+    }
+    .math-result small { color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; display: block; }
+    .math-result strong { font-size: 30px; font-weight: 900; color: var(--accent); }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .step-num { color: var(--accent); font-weight: 900; font-size: 13px; letter-spacing: 0.08em; margin-bottom: 6px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px; color: var(--muted); font-size: 13px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="assets/icon.png" alt="Logo" />
+        <span>Expense Tracker iOS</span>
+      </a>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" onclick="document.body.classList.toggle('light')">Toggle Theme</button>
+        <a class="btn btn-primary" href="https://github.com/sm02roman-boop/expense-tracker-ios/releases/latest">Download .ipa</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Native SwiftUI • iOS 17+ • 100% Offline</span>
+      <h1>Own your finances.<br/><span>Zero cloud lock-in.</span></h1>
+      <p class="subtitle">
+        A fast, private, on-device personal finance & expense tracker for iPhone and iPad — featuring multi-wallets, inline math entry, debt ledger, recurring automation, Face ID lock, and Excel/PDF/JSON backups.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/sm02roman-boop/expense-tracker-ios/releases/latest">Download Unsigned .ipa (Sideloadly)</a>
+        <a class="btn btn-ghost" href="https://github.com/sm02roman-boop/expense-tracker-ios">View Source on GitHub</a>
+      </div>
+      <img class="showcase-img" src="assets/screens-showcase.png" alt="Expense Tracker iOS Screens" />
+    </section>
+
+    <section>
+      <h2 class="section-title">Try the Inline Math Parser</h2>
+      <p class="section-desc">Split bills or add tax right inside the amount field—no switching to a calculator app.</p>
+      <div class="math-box">
+        <div>
+          <input id="exprInput" class="math-input" value="2500 / 4 + 120 * 1.05" placeholder="Type e.g. 150 + 45 * 2" />
+        </div>
+        <div class="math-result">
+          <small>Evaluated Amount</small>
+          <strong id="exprOut">৳751.00</strong>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Everything Built In</h2>
+      <p class="section-desc">Ported natively to SwiftUI + SQLite3 from nabil24024004/expense-tracker.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon-badge">💳</div>
+          <h3>Multi-Wallet System</h3>
+          <p>Cash, Bank accounts, bKash/Nagad/Rocket mobile banking, Visa/Mastercard/Amex cards, savings, and instant transfers.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">📈</div>
+          <h3>Forecast & Trends</h3>
+          <p>Interactive 7-day & 4-week smooth cubic Bezier charts, category breakdowns, and monthly savings projections.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">🤝</div>
+          <h3>Debts & Receivables</h3>
+          <p>Track who owes you and who you owe with due dates, overdue badges, and one-tap partial or full ledger settlement.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">🔄</div>
+          <h3>Planned Automation</h3>
+          <p>Auto-deposit scheduled salaries on due dates and manage recurring bills with Pay / Skip controls.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">🔒</div>
+          <h3>Face ID & Privacy Shield</h3>
+          <p>Protect access with Face ID / Touch ID and mask balances (••••) in public with a single toggle.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">📁</div>
+          <h3>XLSX, PDF, CSV & JSON</h3>
+          <p>Zero-dependency pure Swift Excel workbook generator/importer, native A4 PDF reports, CSV, and JSON backups.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Install on iPhone with Sideloadly</h2>
+      <p class="section-desc">Works with any free Apple ID—no Mac or Xcode required.</p>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">STEP 01</div>
+          <h3>Download IPA</h3>
+          <p>Grab <code>ExpenseTracker-unsigned.ipa</code> from the latest GitHub Release.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">STEP 02</div>
+          <h3>Sign in Sideloadly</h3>
+          <p>Connect your iPhone via USB, drop the `.ipa` into Sideloadly, enter your Apple ID, and click Start.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">STEP 03</div>
+          <h3>Trust Profile</h3>
+          <p>On iPhone, open Settings → General → VPN & Device Management and trust your Apple ID.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>Expense Tracker iOS • Apache 2.0 License</span>
+    <span>Original by <a href="https://github.com/nabil24024004/expense-tracker">Azwad Abrar Nabil (NeoSparkX)</a></span>
+  </footer>
+
+  <script>
+    const input = document.getElementById('exprInput');
+    const out = document.getElementById('exprOut');
+    function evalMath(str) {
+      const clean = str.replace(/[৳$€£₹¥,\s]/g, '');
+      if (!clean || !/^[0-9+\-*/().]+$/.test(clean)) return null;
+      try {
+        const val = Function('"use strict"; return (' + clean + ')')();
+        return Number.isFinite(val) ? val : null;
+      } catch { return null; }
+    }
+    input.addEventListener('input', () => {
+      const v = evalMath(input.value);
+      out.textContent = v !== null ? '৳' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—';
+    });
+  </script>
+</body>
+</html>

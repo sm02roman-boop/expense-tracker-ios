@@ -1,15 +1,13 @@
 <div align="center">
 
-  <img src="assets/icon.png" alt="Expense Tracker iOS Logo" width="110" height="110" />
+  <a href="https://github.com/sm02roman-boop/expense-tracker-ios/releases/latest">
+    <img src="assets/hero-banner.png" alt="Expense Tracker for iOS" width="100%" />
+  </a>
 
-  # Expense Tracker for iOS
+  <br/><br/>
 
-  **A private, 100% offline-first personal finance & expense tracker built natively in SwiftUI.**  
-  *Native iOS port of [`nabil24024004/expense-tracker`](https://github.com/nabil24024004/expense-tracker) — zero cloud, zero telemetry, full data ownership.*
-
-  <br/>
-
-  [![Latest Release](https://img.shields.io/github/v/release/sm02roman-boop/expense-tracker-ios?style=for-the-badge&logo=apple&color=EA3B35&label=Download%20IPA)](https://github.com/sm02roman-boop/expense-tracker-ios/releases/latest)
+  [![Download IPA](https://img.shields.io/github/v/release/sm02roman-boop/expense-tracker-ios?style=for-the-badge&logo=apple&color=EA3B35&label=Download%20IPA)](https://github.com/sm02roman-boop/expense-tracker-ios/releases/latest)
+  [![Live Showcase](https://img.shields.io/badge/GitHub%20Pages-Live%20Showcase-020203?style=for-the-badge&logo=githubpages&logoColor=white)](https://sm02roman-boop.github.io/expense-tracker-ios/)
   [![Build IPA](https://img.shields.io/github/actions/workflow/status/sm02roman-boop/expense-tracker-ios/build-ipa.yml?branch=main&style=for-the-badge&logo=githubactions&label=iOS%20CI%20Build)](https://github.com/sm02roman-boop/expense-tracker-ios/actions/workflows/build-ipa.yml)
   [![License](https://img.shields.io/badge/License-Apache%202.0-orange?style=for-the-badge)](LICENSE)
 
@@ -24,10 +22,19 @@
   <br/>
 
   [**📦 Download `.ipa` (Sideloadly)**](https://github.com/sm02roman-boop/expense-tracker-ios/releases/latest) •
+  [**🌐 Live Product Page**](https://sm02roman-boop.github.io/expense-tracker-ios/) •
   [**⚙️ CI Builds**](https://github.com/sm02roman-boop/expense-tracker-ios/actions) •
   [**🚀 TestFlight Workflow**](.github/workflows/testflight.yml) •
-  [**🌐 Original Repo**](https://github.com/nabil24024004/expense-tracker)
+  [**📱 Original Repo**](https://github.com/nabil24024004/expense-tracker)
 
+</div>
+
+---
+
+## 📱 Screen Showcase
+
+<div align="center">
+  <img src="assets/screens-showcase.png" alt="Expense Tracker iOS Screens Showcase" width="100%" />
 </div>
 
 ---
@@ -63,7 +70,7 @@ flowchart LR
 | Feature | iOS Implementation |
 | :--- | :--- |
 | 🛡️ **100% Offline & Private** | Zero network calls, zero telemetry, zero accounts. All records live in an on-device `SQLite3` database. |
-| 🧮 **Inline Math Calculator** | Enter expressions like `150 + 45 * 1.05` or `4800 / 4` directly in the amount field with live preview. |
+| 🧮 **Inline Math Calculator** | Enter expressions like `150 + 45 * 1.05` or `2500 / 4 + 120` directly in the amount field with live preview. |
 | 💳 **Multi-Wallet Accounts** | Cash, Banks, Mobile Banking (`bKash`, `Nagad`, `Rocket`), Cards (`Visa`, `Mastercard`, `Amex`), Savings, and inter-wallet transfers. |
 | 🔄 **Recurring & Auto-Deposit** | Schedule daily, weekly, monthly, or yearly bills & salaries. Incomes auto-credit on due dates; overdue bills show **Pay / Skip**. |
 | 🤝 **Debts & Receivables** | Track money owed (`DEBT`) and money owed to you (`DUE`) with due dates and one-tap partial or full settlement into your ledger. |
@@ -74,8 +81,6 @@ flowchart LR
 ---
 
 ## 🎨 Visual Design System
-
-Designed to match the crisp light/dark aesthetic of the original Android & Desktop suite:
 
 | Token | Light Mode | Dark Mode | Usage |
 | :--- | :--- | :--- | :--- |
@@ -94,6 +99,8 @@ ExpenseTrackerIOS/
 ├── .github/workflows/
 │   ├── build-ipa.yml               # Automated macOS CI: tests + unsigned .ipa + GitHub Releases
 │   └── testflight.yml              # Manual App Store Connect / TestFlight archive & upload
+├── assets/                         # Hero banner, 4-screen mockup showcase, app icon
+├── docs/                           # GitHub Pages live showcase (sm02roman-boop.github.io/expense-tracker-ios)
 ├── Packages/ExpenseTrackerCore/    # Dependency-free Swift Package (iOS + macOS tested)
 │   ├── Sources/ExpenseTrackerCore/
 │   │   ├── Models.swift            # Account, Expense, DebtDue, PlannedTransaction, Currency
