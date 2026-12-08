@@ -1,0 +1,47 @@
+name: Build Unsigned iOS IPA (Sideloadly)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate iOS project root
+        id: paths
+        run: |
+          if [ -d "ExpenseTracker.xcodeproj" ]; then
+            echo "ios_dir=." >> "$GITHUB_OUTPUT"
+          elif [ -d "ExpenseTrackerIOS/ExpenseTracker.xcodeproj" ]; then
+            echo "ios_dir=ExpenseTrackerIOS" >> "$GITHUB_OUTPUT"
+          else
+            echo "Could not find ExpenseTracker.xcodeproj"
+            exit 1
+          fi
+
+      - name: Select latest Xcode
+        run: |
+          XCODE_APP=$(ls -d /Applications/Xcode*.app | sort -V | tail -n 1)
+          echo "Using $XCODE_APP"
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          xcodebuild -version
+
+      - name: Run ExpenseTrackerCore unit tests
+        working-directory: ${{ steps.paths.outputs.ios_dir }}/Packages/ExpenseTrackerCore
+        run: swift test
+
+      - name: Build unsigned .ipa for Sideloadly
+        working-directory: ${{ steps.paths.outputs.ios_dir }}
+        run: chmod +x build_ipa.sh && ./build_ipa.sh
+
+      - name: Upload ExpenseTracker-unsigned.ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: ExpenseTracker-unsigned-ipa
+          path: ${{ steps.paths.outputs.ios_dir }}/build/ExpenseTracker-unsigned.ipa
